@@ -3,7 +3,6 @@ import 'package:traning_app/Service/auth_serice.dart';
 import 'package:traning_app/pages/auth/login_screen.dart';
 import 'package:traning_app/pages/auth/phone_login_screen.dart';
 import 'package:traning_app/pages/store/store_setup_screen.dart';
-import 'package:traning_app/widgets/my_buttons.dart';
 import 'package:traning_app/widgets/snack_bar.dart';
 
 class SignupScreen extends StatefulWidget {

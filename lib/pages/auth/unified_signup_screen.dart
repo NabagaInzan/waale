@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:intl_phone_field/phone_number.dart';
 import 'package:lottie/lottie.dart';
@@ -9,7 +8,6 @@ import 'package:traning_app/services/auth/auth_interface.dart';
 import 'package:traning_app/services/auth/supabase_auth_service.dart';
 import 'package:traning_app/services/theme/auth_theme.dart';
 import 'package:traning_app/widgets/auth_method_selector.dart';
-import 'package:traning_app/widgets/my_buttons.dart';
 import 'package:traning_app/widgets/snack_bar.dart';
 
 class UnifiedSignupScreen extends StatefulWidget {
@@ -37,7 +35,6 @@ class _UnifiedSignupScreenState extends State<UnifiedSignupScreen>
   bool _isConfirmPasswordHidden = true;
   bool _isEmailMethod = true;
   String _completePhoneNumber = '';
-  bool _isValidPhoneNumber = false;
   late final AnimationController _animController;
 
   @override
@@ -63,7 +60,6 @@ class _UnifiedSignupScreenState extends State<UnifiedSignupScreen>
   void _onPhoneNumberChanged(PhoneNumber phone) {
     setState(() {
       _completePhoneNumber = phone.completeNumber;
-      _isValidPhoneNumber = phone.completeNumber.isNotEmpty;
     });
   }
 
@@ -307,10 +303,34 @@ class _UnifiedSignupScreenState extends State<UnifiedSignupScreen>
                   const SizedBox(height: 24),
                   
                   // Bouton d'inscription
-                  MyButton(
+                  ElevatedButton(
                     onPressed: _isLoading ? null : _signup,
-                    text: _isLoading ? 'Inscription en cours...' : 'S\'inscrire',
-                    isLoading: _isLoading,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AuthTheme.primaryColor,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      elevation: 2,
+                      minimumSize: const Size(double.infinity, 50),
+                    ),
+                    child: _isLoading
+                      ? const SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const Text(
+                          'S\'inscrire',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                   ),
                   
                   const SizedBox(height: 16),

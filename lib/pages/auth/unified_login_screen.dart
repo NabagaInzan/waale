@@ -402,7 +402,7 @@ class _UnifiedLoginScreenState extends State<UnifiedLoginScreen>
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const SubUserLoginScreen(),
+                          builder: (_) => const SubUserLoginScreen(storeCode: ''),
                         ),
                       );
                     },
