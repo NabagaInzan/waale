@@ -82,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
           // User doesn't have a store, go to store setup
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(builder: (_) => const StoreSetupScreen()),
+            MaterialPageRoute(builder: (_) => const StoreSetupScreen(storeCode: '')),
           );
         }
       } else {

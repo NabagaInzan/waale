@@ -70,7 +70,7 @@ class _SignupScreenState extends State<SignupScreen>
         if (!mounted) return;
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => const StoreSetupScreen()),
+          MaterialPageRoute(builder: (_) => const StoreSetupScreen(storeCode: '')),
         );
       } else {
         showSnackBar(context, 'Signup failed: $result');

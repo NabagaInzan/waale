@@ -222,7 +222,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         } else {
           // Utilisateur n'a pas de boutique, aller à la configuration
           Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (_) => const StoreSetupScreen()),
+            MaterialPageRoute(builder: (_) => const StoreSetupScreen(storeCode: '')),
             (route) => false,
           );
         }

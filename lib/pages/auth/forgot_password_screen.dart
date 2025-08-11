@@ -8,7 +8,6 @@ import 'package:traning_app/services/auth/auth_interface.dart';
 import 'package:traning_app/services/auth/supabase_auth_service.dart';
 import 'package:traning_app/services/theme/auth_theme.dart';
 import 'package:traning_app/widgets/auth_method_selector.dart';
-import 'package:traning_app/widgets/my_buttons.dart';
 import 'package:traning_app/widgets/snack_bar.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -32,7 +31,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
   bool _isLoading = false;
   bool _isEmailMethod = true;
   String _completePhoneNumber = '';
-  bool _isValidPhoneNumber = false;
   late final AnimationController _animController;
 
   @override
@@ -56,7 +54,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
   void _onPhoneNumberChanged(PhoneNumber phone) {
     setState(() {
       _completePhoneNumber = phone.completeNumber;
-      _isValidPhoneNumber = phone.completeNumber.isNotEmpty;
     });
   }
 
@@ -272,14 +269,36 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
                   const SizedBox(height: 32),
                   
                   // Bouton de réinitialisation
-                  MyButton(
+                  ElevatedButton(
                     onPressed: _isLoading ? null : _resetPassword,
-                    text: _isLoading
-                        ? 'Envoi en cours...'
-                        : _isEmailMethod
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AuthTheme.primaryColor,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      elevation: 2,
+                      minimumSize: const Size(double.infinity, 50),
+                    ),
+                    child: _isLoading
+                      ? const SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : Text(
+                          _isEmailMethod
                             ? 'Envoyer le lien de réinitialisation'
                             : 'Envoyer le code de vérification',
-                    isLoading: _isLoading,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                   ),
                   
                   const SizedBox(height: 24),
